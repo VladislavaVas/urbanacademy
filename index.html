@@ -3,29 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Урбанакадемия - Главная</title>
+    <title>Урбанакадемия - Главная | Танцевальная студия Владимир</title>
+    <meta name="description" content="Профессиональная танцевальная студия Урбанакадемия во Владимире. Хип-хоп, контемпорари, дэнсхолл и другие направления для взрослых и детей.">
+    
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
     <style>
-        .brand-gradient {
-            background: linear-gradient(135deg, #8A2BE2 0%, #FF1493 50%, #00BFFF 100%);
+        /* Семантические стили */
+        :root {
+            --primary-color: #8A2BE2;
+            --secondary-color: #FF1493;
+            --accent-color: #00BFFF;
         }
+        
+        .brand-gradient {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+        }
+        
         .dance-card {
             transition: transform 0.3s ease;
             border: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
+        
         .dance-card:hover {
             transform: translateY(-5px);
         }
+        
         .review-card {
-            border-left: 4px solid #8A2BE2;
+            border-left: 4px solid var(--primary-color);
         }
+        
         .banner-section {
             background: url('https://avatars.mds.yandex.net/get-altay/5493698/2a0000018023e5e4356a39852f25cdba89da/orig') no-repeat center center;
             background-size: cover;
             position: relative;
         }
+        
         .banner-section::before {
             content: '';
             position: absolute;
@@ -35,60 +51,89 @@
             bottom: 0;
             background: rgba(0,0,0,0.5);
         }
+        
         .banner-content {
             position: relative;
             z-index: 2;
         }
+        
+        /* Специфические селекторы */
+        main section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .card-header[style*="background-color: #8A2BE2"] {
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        /* Стили для форм */
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(138, 43, 226, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 <body>
-    <!-- Навигация -->
-    <nav class="navbar navbar-expand-lg navbar-dark brand-gradient">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Урбанакадемия</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
-                    <li class="nav-item"><a class="nav-link" href="styles.html">Направления</a></li>
-                    <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
-                </ul>
+    <!-- Шапка сайта -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark brand-gradient">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Урбанакадемия</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
+                        <li class="nav-item"><a class="nav-link" href="styles.html">Направления</a></li>
+                        <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Основной контент -->
+    <!-- Основное содержимое -->
     <main>
-        <!-- Герой-секция с баннером -->
-        <section class="banner-section text-white py-5">
+        <!-- Герой-секция -->
+        <section class="banner-section text-white py-5" aria-label="Главный баннер">
             <div class="container text-center py-5 banner-content">
                 <h1 class="display-4 fw-bold">Раскрой свой ритм!</h1>
-                <p class="lead">Профессиональная танцевальная студия для взрослых и детей</p>
-                <a href="contacts.html" class="btn btn-light btn-lg mt-3">Записаться на пробный урок</a>
+                <p class="lead fs-4">Профессиональная танцевальная студия для взрослых и детей</p>
+                <!-- Измененная кнопка - теперь ведет на расписание -->
+                <a href="schedule.html" class="btn btn-light btn-lg mt-3">Записаться на пробный урок</a>
             </div>
         </section>
 
         <!-- Преимущества -->
-        <section class="py-5">
+        <section class="py-5" aria-label="Наши преимущества">
             <div class="container">
                 <h2 class="text-center mb-5">Почему выбирают нас</h2>
                 <div class="row text-center">
                     <div class="col-md-4 mb-4">
-                        <i class="bi bi-person-check display-4" style="color: #8A2BE2;"></i>
+                        <i class="bi bi-person-check display-4" style="color: var(--primary-color);"></i>
                         <h3>Опытные преподаватели</h3>
                         <p>Профессионалы с многолетним опытом работы и выступлений</p>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <i class="bi bi-clock display-4" style="color: #FF1493;"></i>
+                        <i class="bi bi-clock display-4" style="color: var(--secondary-color);"></i>
                         <h3>Удобное расписание</h3>
                         <p>Занятия утром, днем и вечером для вашего комфорта</p>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <i class="bi bi-heart display-4" style="color: #00BFFF;"></i>
+                        <i class="bi bi-heart display-4" style="color: var(--accent-color);"></i>
                         <h3>Дружеская атмосфера</h3>
                         <p>Уютная студия, где каждый найдет своих единомышленников</p>
                     </div>
@@ -97,52 +142,52 @@
         </section>
 
         <!-- Популярные направления -->
-        <section class="bg-light py-5">
+        <section class="bg-light py-5" aria-label="Популярные направления">
             <div class="container">
                 <h2 class="text-center mb-5">Популярные направления</h2>
                 <div class="row">
                     <div class="col-md-4 mb-4">
-                        <div class="card h-100 dance-card">
-                            <img src="https://avatars.mds.yandex.net/get-altay/3932123/2a0000017511dd3cc82dd1be2fbdb01fb77a/XXXL" class="card-img-top" alt="Хип-Хоп">
+                        <article class="card h-100 dance-card">
+                            <img src="https://avatars.mds.yandex.net/get-altay/3932123/2a0000017511dd3cc82dd1be2fbdb01fb77a/XXXL" class="card-img-top" alt="Хип-Хоп танец" loading="lazy">
                             <div class="card-body">
-                                <h5 class="card-title">Хип-Хоп</h5>
+                                <h3 class="card-title h5">Хип-Хоп</h3>
                                 <p class="card-text">Динамичный уличный танец, полный энергии и свободы самовыражения.</p>
                             </div>
                             <div class="card-footer">
                                 <a href="styles.html" class="btn btn-outline-primary">Подробнее</a>
                             </div>
-                        </div>
+                        </article>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <div class="card h-100 dance-card">
-                            <img src="https://avatars.mds.yandex.net/get-altay/3926074/2a0000017511dd522e9c774b5c53c531fc0d/XXXL" class="card-img-top" alt="Contemporary">
+                        <article class="card h-100 dance-card">
+                            <img src="https://avatars.mds.yandex.net/get-altay/3926074/2a0000017511dd522e9c774b5c53c531fc0d/XXXL" class="card-img-top" alt="Контемпорари танец" loading="lazy">
                             <div class="card-body">
-                                <h5 class="card-title">Контемпорари</h5>
+                                <h3 class="card-title h5">Контемпорари</h3>
                                 <p class="card-text">Современный танец, сочетающий в себе элементы классического балета и модерна.</p>
                             </div>
                             <div class="card-footer">
                                 <a href="styles.html" class="btn btn-outline-primary">Подробнее</a>
                             </div>
-                        </div>
+                        </article>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <div class="card h-100 dance-card">
-                            <img src="https://avatars.mds.yandex.net/get-altay/3923004/2a0000017511dd685470189e1b407986d032/XXXL" class="card-img-top" alt="Дэнсхолл">
+                        <article class="card h-100 dance-card">
+                            <img src="https://avatars.mds.yandex.net/get-altay/3923004/2a0000017511dd685470189e1b407986d032/XXXL" class="card-img-top" alt="Дэнсхолл танец" loading="lazy">
                             <div class="card-body">
-                                <h5 class="card-title">Дэнсхолл</h5>
+                                <h3 class="card-title h5">Дэнсхолл</h3>
                                 <p class="card-text">Энергичный ямайский танец, развивающий пластику и чувство ритма.</p>
                             </div>
                             <div class="card-footer">
                                 <a href="styles.html" class="btn btn-outline-primary">Подробнее</a>
                             </div>
-                        </div>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Отзывы -->
-        <section class="py-5">
+        <section class="py-5" aria-label="Отзывы учеников">
             <div class="container">
                 <h2 class="text-center mb-5">Отзывы наших учеников</h2>
                 
@@ -153,17 +198,19 @@
                 <!-- Форма добавления отзыва -->
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="mb-0">Добавить свой отзыв</h5>
+                        <h3 class="h5 mb-0">Добавить свой отзыв</h3>
                     </div>
                     <div class="card-body">
-                        <form id="review-form">
+                        <form id="review-form" class="needs-validation" novalidate>
                             <div class="mb-3">
-                                <label for="review-name" class="form-label">Ваше имя</label>
+                                <label for="review-name" class="form-label">Ваше имя *</label>
                                 <input type="text" class="form-control" id="review-name" required>
+                                <div class="invalid-feedback">Пожалуйста, введите ваше имя.</div>
                             </div>
                             <div class="mb-3">
-                                <label for="review-text" class="form-label">Ваш отзыв</label>
+                                <label for="review-text" class="form-label">Ваш отзыв *</label>
                                 <textarea class="form-control" id="review-text" rows="3" required></textarea>
+                                <div class="invalid-feedback">Пожалуйста, напишите ваш отзыв.</div>
                             </div>
                             <button type="submit" class="btn btn-primary">Отправить отзыв</button>
                         </form>
@@ -176,18 +223,40 @@
     <!-- Подвал -->
     <footer class="bg-dark text-white py-4">
         <div class="container text-center">
-            <p>г. Владимир, ул. Большая Нижегородская, д. 77</p>
-            <p>Телефон: +7 (4922) 55-55-55</p>
+            <address>
+                <p>г. Владимир, ул. Большая Нижегородская, д. 77</p>
+                <p>Телефон: <a href="tel:+74922555555" class="text-white">+7 (4922) 55-55-55</a></p>
+            </address>
             <div class="mb-3">
-                <a href="https://vk.com/urban_academ" class="text-white me-3" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="https://t.me/urban_academ" class="text-white" target="_blank"><i class="bi bi-telegram"></i></a>
+                <a href="https://vk.com/urban_academ" class="text-white me-3" target="_blank" aria-label="ВКонтакте">
+                    <i class="bi bi-vk"></i>
+                </a>
+                <a href="https://t.me/urban_academ" class="text-white" target="_blank" aria-label="Telegram">
+                    <i class="bi bi-telegram"></i>
+                </a>
             </div>
-            <p>© Урбанакадемия, 2025. Все права защищены</p>
+            <p>&copy; Урбанакадемия, 2025. Все права защищены</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Валидация формы
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            
+            Array.from(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
         // Функция для загрузки отзывов из localStorage
         function loadReviews() {
             const reviewsContainer = document.getElementById('reviews-container');
@@ -204,13 +273,13 @@
             
             reviewsContainer.innerHTML = reviews.map((review, index) => `
                 <div class="col-md-6 mb-3">
-                    <div class="card review-card">
+                    <article class="card review-card">
                         <div class="card-body">
-                            <h6 class="card-title">${review.name}</h6>
+                            <h4 class="card-title h6">${review.name}</h4>
                             <p class="card-text">${review.text}</p>
-                            <small class="text-muted">${new Date(review.date).toLocaleDateString()}</small>
+                            <time class="text-muted" datetime="${review.date}">${new Date(review.date).toLocaleDateString()}</time>
                         </div>
-                    </div>
+                    </article>
                 </div>
             `).join('');
         }
@@ -230,20 +299,18 @@
                     date: new Date().toISOString()
                 };
                 
-                reviews.unshift(newReview); // Добавляем в начало
+                reviews.unshift(newReview);
                 localStorage.setItem('reviews', JSON.stringify(reviews));
                 
-                // Очищаем форму
                 document.getElementById('review-form').reset();
+                document.getElementById('review-form').classList.remove('was-validated');
                 
-                // Перезагружаем отзывы
                 loadReviews();
                 
                 alert('Спасибо за ваш отзыв!');
             }
         });
 
-        // Загружаем отзывы при загрузке страницы
         document.addEventListener('DOMContentLoaded', loadReviews);
     </script>
 </body>
