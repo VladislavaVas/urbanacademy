@@ -50,6 +50,232 @@
             border-color: #8A2BE2;
             box-shadow: 0 0 0 0.2rem rgba(138, 43, 226, 0.25);
         }
+
+        /* УЛУЧШЕННАЯ НАВИГАЦИЯ */
+        .navbar {
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link {
+            position: relative;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::before {
+            transform: scale(1);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-toggler {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:hover {
+            border-color: white;
+            transform: rotate(90deg);
+        }
+
+        /* НОВЫЕ CSS-АНИМАЦИИ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(138, 43, 226, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(138, 43, 226, 0);
+            }
+        }
+
+        @keyframes mapPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+
+        /* Анимация для заголовка */
+        h1 {
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        /* Анимация для карточек контактов */
+        .col-md-6.mb-4:nth-child(1) .card {
+            animation: fadeInLeft 0.8s ease-out 0.3s both;
+        }
+
+        .col-md-6.mb-4:nth-child(2) .card {
+            animation: fadeInRight 0.8s ease-out 0.5s both;
+        }
+
+        /* Анимация для элементов списка контактов */
+        .list-group-item {
+            animation: fadeInUp 0.6s ease-out both;
+            transition: all 0.3s ease;
+        }
+
+        .list-group-item:nth-child(1) { animation-delay: 0.2s; }
+        .list-group-item:nth-child(2) { animation-delay: 0.3s; }
+        .list-group-item:nth-child(3) { animation-delay: 0.4s; }
+        .list-group-item:nth-child(4) { animation-delay: 0.5s; }
+
+        .list-group-item:hover {
+            background-color: rgba(138, 43, 226, 0.05);
+            transform: translateX(5px);
+        }
+
+        /* Анимация для кнопок соцсетей */
+        .btn-outline-primary {
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Анимация для алерта */
+        .alert {
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        /* Анимация для карты */
+        .map-container {
+            animation: fadeInUp 0.8s ease-out 0.8s both, mapPulse 2s infinite 2s;
+        }
+
+        /* Анимация пульсации для кнопок формы */
+        .btn-primary {
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Анимация для полей формы */
+        .form-control {
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.2);
+        }
+
+        /* Анимация для иконок в контактах */
+        .bi-geo-alt-fill, .bi-telephone-fill, .bi-envelope-fill, .bi-clock-fill {
+            transition: transform 0.3s ease;
+        }
+
+        .list-group-item:hover .bi-geo-alt-fill,
+        .list-group-item:hover .bi-telephone-fill,
+        .list-group-item:hover .bi-envelope-fill,
+        .list-group-item:hover .bi-clock-fill {
+            transform: scale(1.2);
+        }
     </style>
 </head>
 <body>
@@ -261,6 +487,14 @@
 
         mapContainer.addEventListener('mouseleave', function() {
             this.style.transform = 'scale(1)';
+        });
+
+        // Анимация для элементов при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Добавляем небольшую задержку для лучшего визуального эффекта
+            setTimeout(() => {
+                document.querySelector('h1').style.animationPlayState = 'running';
+            }, 100);
         });
     </script>
 </body>
